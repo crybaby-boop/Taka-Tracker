@@ -1,0 +1,9 @@
+{
+  "currency": "BDT",
+  "date_format": "YYYY-MM-DD",
+  "enable_reminders": false,
+  "sound_reminders": true,
+  "monthly_budget": 0.0,
+  "weekly_budget": 0.0,
+  "warning_threshold_pct": 100
+}
