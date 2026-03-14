@@ -22,7 +22,7 @@ A simple Python-based expense tracking application with a GUI built using Tkinte
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/expense-tracker.git
+   git clone https://github.com/crybaby-boop/Taka-Tracker.git
    cd expense-tracker
    ```
 

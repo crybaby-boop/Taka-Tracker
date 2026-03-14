@@ -4,6 +4,72 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib
 matplotlib.use('TkAgg')
+import math
+
+class AnimatedMenuButton(tk.Canvas):
+    def __init__(self, master, text, command, **kwargs):
+        parts = text.split(" ", 1)
+        self.icon = parts[0] if len(parts) > 1 else ""
+        self.label_text = parts[1] if len(parts) > 1 else text
+        
+        self.normal_bg = "#137382"
+        self.hover_bg = "#090909"
+        self.fg_color = "white"
+        self.font = ('Helvetica', 14)
+        
+        width_pixels = 300
+        height_pixels = 45
+        
+        super().__init__(master, width=width_pixels, height=height_pixels, 
+                         bg=self.normal_bg, highlightthickness=0, cursor="hand2", **kwargs)
+        
+        self.command = command
+        self.animation_id = None
+        self.hovering = False
+        self.time_step = 0.0
+        
+        self.bind("<Enter>", self.on_enter)
+        self.bind("<Leave>", self.on_leave)
+        self.bind("<Button-1>", self.on_click)
+        
+        self.draw_content()
+        
+    def draw_content(self, offset_y=0):
+        self.delete("all")
+        width = int(self['width'])
+        height = int(self['height'])
+        
+        self.create_text(width/2 - 50, height/2 + offset_y, text=self.icon, 
+                         font=('Helvetica', 16), fill=self.fg_color, anchor="center")
+        self.create_text(width/2 - 20, height/2, text=self.label_text, 
+                         font=self.font, fill=self.fg_color, anchor="w")
+        
+    def on_enter(self, event=None):
+        self.hovering = True
+        self.config(bg=self.hover_bg)
+        self.time_step = 0.0
+        if self.animation_id is None:
+            self.animate()
+            
+    def on_leave(self, event=None):
+        self.hovering = False
+        self.config(bg=self.normal_bg)
+        
+    def animate(self):
+        if self.hovering:
+            offset_y = math.sin(self.time_step) * -4 
+            self.time_step += 0.4
+            self.draw_content(offset_y)
+            self.animation_id = self.after(30, self.animate)
+        else:
+            self.draw_content(0)
+            self.animation_id = None
+            
+    def on_click(self, event=None):
+        if self.command:
+            self.config(bg="#050505")
+            self.after(100, lambda: self.config(bg=self.hover_bg if self.hovering else self.normal_bg))
+            self.command()
 
 class ToolTip:
     """A simple tooltip for Tkinter widgets."""

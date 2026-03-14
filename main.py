@@ -7,7 +7,7 @@ import os
 import shutil
 from tkcalendar import DateEntry
 from database import ExpenseDatabase
-from gui_components import UIComponents
+from gui_components import UIComponents, AnimatedMenuButton
 
 class ExpenseTrackerApp:
     def __init__(self, root):
@@ -121,10 +121,8 @@ class ExpenseTrackerApp:
         ]
 
         for text, cmd, tip in nav_buttons:
-            btn = ttk.Button(menu_frame, text=text,
-                             style='Menu.TButton',
-                             command=lambda c=cmd: self.start_app(c),
-                             width=30)
+            btn = AnimatedMenuButton(menu_frame, text=text,
+                                     command=lambda c=cmd: self.start_app(c))
             btn.pack(pady=7)
             UIComponents.add_tooltip(btn, tip)
 
